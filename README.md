@@ -1,4 +1,4 @@
-# ADA P1 Meter for Domoticz
+[# ADA P1 Meter for Domoticz
 
 [🇭🇺 Magyar nyelvű dokumentáció](#ada-p1-meter-for-domoticz-magyarul)
 
@@ -505,3 +505,4 @@ git pull
    engedélyezd újra a plugint a Setup → Hardware menüben.
 
 A böngésző gyorsítótárának törlése szükséges lehet.
+](https://raw.githubusercontent.com/szelessavalapitvany/ADA_P1_meter_for_Domoticz/main/README.md?utm_source=chatgpt.com)
