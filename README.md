@@ -1,4 +1,4 @@
-[# ADA P1 Meter for Domoticz
+# ADA P1 Meter for Domoticz
 
 [🇭🇺 Magyar nyelvű dokumentáció](#ada-p1-meter-for-domoticz-magyarul)
 
@@ -165,7 +165,7 @@ should be evaluated before it is used directly for automatic control.
 
 More information:
 
-https://www.szelessavmuhely.hu/en/p1_energy_monitor
+https://www.szelessavmuhely.hu/en/p1_energymonitor
 
 ## Prerequisites
 
@@ -420,7 +420,7 @@ célszerű ellenőrizni a becslés megbízhatóságát.
 
 További információ:
 
-https://www.szelessavmuhely.hu/hu/p1_energia_monitor
+https://www.szelessavmuhely.hu/hu/p1-energiamonitor
 
 ## Előfeltételek
 
@@ -505,4 +505,3 @@ git pull
    engedélyezd újra a plugint a Setup → Hardware menüben.
 
 A böngésző gyorsítótárának törlése szükséges lehet.
-](https://raw.githubusercontent.com/szelessavalapitvany/ADA_P1_meter_for_Domoticz/main/README.md?utm_source=chatgpt.com)
