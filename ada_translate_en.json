@@ -41,6 +41,16 @@
     "Meter serial number": "Meter serial number",
     "Circuit breaker status": "Circuit breaker status",
     "Active tariff": "Active tariff",
-    "Off|T1|T2|T3|T4": "Off|Daytime / standard tariff|Night / controlled tariff|T3|T4",
-    "Current - daily consumption": "Current - daily consumption"
+    "Off|T1|T2|T3|T4": "Off|T1|T2|T3|T4",
+    "Current - daily consumption": "Current - daily consumption",
+    "Power factor": "Power factor",
+    "Power factor L1": "Power factor L1",
+    "Power factor L2": "Power factor L2",
+    "Power factor L3": "Power factor L3",
+    "Electricity settlement month": "Electricity settlement month",
+    "Electricity settlement day": "Electricity settlement day",
+    "Electricity monthly balance": "Electricity monthly balance",
+    "Electricity annual balance": "Electricity annual balance",
+    "month": "month",
+    "day": "day"
 }
