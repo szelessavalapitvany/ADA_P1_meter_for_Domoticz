@@ -52,5 +52,6 @@
     "Power factor": "Tehokerroin",
     "Power factor L1": "Tehokerroin L1",
     "Power factor L2": "Tehokerroin L2",
-    "Power factor L3": "Tehokerroin L3"
+    "Power factor L3": "Tehokerroin L3",
+    "Estimated annual electricity balance": "Arvioitu vuotuinen sähkötase"
 }

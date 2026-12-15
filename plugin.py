@@ -1,9 +1,9 @@
 """
 ADA P1 meter python plugin for Domoticz
 Author: szelessavmuhely.hu,
-Version: 1.2.0 (2026-12-15)
+Version: 1.3.0 (2026-12-15)
 
-<plugin key="ADA_P1_METER" name="ADA P1 meter - ADA P1 Bridge" author="szelessavmuhely.hu" version="1.2.0">
+<plugin key="ADA_P1_METER" name="ADA P1 meter - ADA P1 Bridge" author="szelessavmuhely.hu" version="1.3.0">
     <description><h2>ADA P1 meter - ADA P1 Bridge</h2><br/></description>
     <params>
         <param field="Address" label="Domoticz IP Address" width="200px" required="true" default="127.0.0.1"/>
@@ -100,6 +100,7 @@ class BasePlugin:
 		self.energyBalanceSettings = None
 		self.energyBalanceRetryAt = 0
 		self.energyBalanceReady = False
+		self.energyForecast = {}
 		
 		if Parameters["Mode4"] == "Debug":
 			Domoticz.Debugging(1)
@@ -267,10 +268,10 @@ class BasePlugin:
 			self.addfavorite(Devices[47].ID)
 		if 48 not in Devices:
 			Domoticz.Device(Name=self.tl.t("Electricity settlement month"), Unit=48, Type=242, Subtype=1, Image=21, Options={"ValueStep": "1", "ValueMin": "1", "ValueMax": "12", "ValueUnit": self.tl.t("month")}, Used=1).Create()
-			devicecreated.append(deviceparam(48, 0, "1"))
+			devicecreated.append(deviceparam(48, 0, "7"))
 		if 49 not in Devices:
 			Domoticz.Device(Name=self.tl.t("Electricity settlement day"), Unit=49, Type=242, Subtype=1, Image=21, Options={"ValueStep": "1", "ValueMin": "1", "ValueMax": "31", "ValueUnit": self.tl.t("day")}, Used=1).Create()
-			devicecreated.append(deviceparam(49, 0, "1"))
+			devicecreated.append(deviceparam(49, 0, "15"))
 		# Electricity energy balance | Villamosenergia-mérleg
 		if 50 not in Devices:
 			Domoticz.Device(Name=self.tl.t("Electricity monthly balance"), Unit=50, Type=243, Subtype=31, Options={"Custom": "1;kWh"}, Used=1).Create()
@@ -280,6 +281,11 @@ class BasePlugin:
 			Domoticz.Device(Name=self.tl.t("Electricity annual balance"), Unit=51, Type=243, Subtype=31, Options={"Custom": "1;kWh"}, Used=1).Create()
 			devicecreated.append(deviceparam(51, 0, "0"))
 			self.addfavorite(Devices[51].ID)
+		# Estimated annual electricity balance | Becsült éves villamosenergia-egyenleg
+		if 52 not in Devices:
+			Domoticz.Device(Name=self.tl.t("Estimated annual electricity balance"), Unit=52, Type=243, Subtype=31, Options={"Custom": "1;kWh"}, Used=1).Create()
+			devicecreated.append(deviceparam(52, 0, "0"))
+			self.addfavorite(Devices[52].ID)
 		for device in devicecreated:
 			Devices[device.unit].Update(nValue=device.nvalue, sValue=device.svalue)
 
@@ -522,8 +528,109 @@ class BasePlugin:
 		if today_base is None:
 			Domoticz.Debug("Daily baseline unavailable | Napi kezdőérték nem elérhető")
 			return False
-		self.energyBalance[47] = {"date": today, "monthly_total": monthly_total, "annual_total": annual_total, "today_base": today_base}
+		self.energyBalance[47] = {"date": today, "monthly_total": monthly_total, "annual_total": annual_total, "today_base": today_base, "annual_start": annual_start}
 		return True
+
+	def getHistoricalDailyBalance(self, date, history):
+		# Same calendar day in the previous three years | Azonos naptári nap az előző három évben
+		values = []
+		for offset in (1, 2, 3):
+			year = date.year - offset
+			try:
+				historical_date = date.replace(year=year)
+				if historical_date in history:
+					values.append(history[historical_date])
+			except ValueError:
+				# February 29 interpolation | Február 29. interpolációja
+				before = date.replace(year=year, day=28)
+				after = before + timedelta(days=1)
+				if before in history and after in history:
+					values.append((history[before] + history[after]) / 2.0)
+		weights = {1: (1.0,), 2: (0.7, 0.3), 3: (0.5, 0.3, 0.2)}
+		if not values:
+			return None, 0
+		return sum(value * weight for value, weight in zip(values, weights[len(values)])), len(values)
+
+	def prepareEnergyForecast(self, today, annual_start):
+		settings = tuple(int(float(Devices[unit].sValue)) for unit in (48, 49))
+		key = (today, annual_start, settings, Devices[47].ID)
+		if self.energyForecast.get("key") == key:
+			return
+
+		# Next settlement date, including short months | Következő fordulónap, rövid hónapokkal is
+		annual_end = self.getSettlementStart(datetime(annual_start.year + 1, 12, 31).date(), *settings)
+		history = {}
+		failed_years = []
+		for year in range(today.year - 3, today.year + 1):
+			data = DomoticzAPI(f"type=command&param=graph&sensor=counter&idx={Devices[47].ID}&range=year&actyear={year}")
+			if not isinstance(data, dict):
+				failed_years.append(year)
+				continue
+			seen = set()
+			for row in data.get("result", []) or []:
+				try:
+					date = datetime.strptime(row["d"], "%Y-%m-%d").date()
+					if date.year != year or date >= today:
+						continue
+					if date in seen:
+						history.pop(date, None)
+						continue
+					seen.add(date)
+					values = [float(row[name]) for name in ("v1", "v2", "r1", "r2")]
+					counters = [float(row[name]) for name in ("c1", "c2", "c3", "c4")]
+					if any(not math.isfinite(value) or value < 0 for value in values + counters):
+						continue
+					history[date] = (sum(values[2:]) - sum(values[:2]))
+				except (KeyError, ValueError, TypeError, OverflowError):
+					continue
+
+		# Weighted forecast for each remaining full day | Hátralévő teljes napok súlyozott becslése
+		historical_balance = 0.0
+		year_counts = {0: 0, 1: 0, 2: 0, 3: 0}
+		date = today + timedelta(days=1)
+		while date < annual_end:
+			value, count = self.getHistoricalDailyBalance(date, history)
+			year_counts[count] += 1
+			if value is not None:
+				historical_balance += value
+			date += timedelta(days=1)
+		current_values = [value for date, value in history.items() if annual_start <= date < today]
+		today_estimate, today_years = self.getHistoricalDailyBalance(today, history)
+		self.energyForecast = {
+			"key": key, "annual_end": annual_end,
+			"historical_balance": historical_balance,
+			"missing_days": year_counts[0],
+			"current_total": sum(current_values),
+			"current_days": len(current_values),
+			"today_estimate": today_estimate
+		}
+		Domoticz.Debug(f"Forecast period: {today} - {annual_end} | Előrejelzési időszak: {today} - {annual_end}")
+		Domoticz.Debug(f"Historical records: {len(history)}, failed years: {failed_years} | Történeti rekordok: {len(history)}, sikertelen évek: {failed_years}")
+		Domoticz.Debug(f"Forecast days (50/30/20%): {year_counts[3]}, (70/30%): {year_counts[2]}, (100%): {year_counts[1]}, fallback: {year_counts[0]} | Becsült napok (50/30/20%): {year_counts[3]}, (70/30%): {year_counts[2]}, (100%): {year_counts[1]}, átlagalapú: {year_counts[0]}")
+		Domoticz.Debug(f"Historical remaining balance: {historical_balance:.3f} kWh, today historical years: {today_years} | Hátralévő történeti egyenleg: {historical_balance:.3f} kWh, tárgynap történeti évei: {today_years}")
+
+	def updateEnergyForecast(self, annual_balance, daily, annual_start):
+		now = datetime.now()
+		self.prepareEnergyForecast(now.date(), annual_start)
+		cache = self.energyForecast
+		# Use actual local day length, including DST | A helyi nap tényleges hossza, óraátállítással
+		day_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+		day_end = day_start + timedelta(days=1)
+		elapsed = (now.timestamp() - day_start.timestamp()) / (day_end.timestamp() - day_start.timestamp())
+		remaining = 1.0 - elapsed
+		daily_balance = (sum(daily[2:]) - sum(daily[:2])) / 1000.0
+		measured_days = cache["current_days"] + elapsed
+		measured_balance = cache["current_total"] + daily_balance
+		# Missing calendar days use the actual measured-day average | Hiányzó napok becslése a mért napok átlagából
+		daily_average = measured_balance / measured_days if measured_days > 0 else 0.0
+		today_estimate = cache["today_estimate"]
+		if today_estimate is None:
+			today_estimate = daily_average
+		estimated_balance = annual_balance + cache["historical_balance"] + cache["missing_days"] * daily_average + today_estimate * remaining
+		if not math.isfinite(estimated_balance):
+			raise ValueError("Invalid forecast value")
+		Devices[52].Update(0, f"{estimated_balance:.3f}")
+		Domoticz.Debug(f"Estimated annual electricity balance: {estimated_balance:.3f} kWh, fallback daily average: {daily_average:.3f} kWh | Becsült éves villamosenergia-egyenleg: {estimated_balance:.3f} kWh, átlagalapú napi becslés: {daily_average:.3f} kWh")
 
 	def readBalanceCounters(self, data):
 		result = DomoticzAPI(f"type=command&param=getdevices&rid={Devices[47].ID}")
@@ -594,6 +701,13 @@ class BasePlugin:
 					Devices[51].Update(0, f"{annual_balance:.3f}")
 
 					updated = True
+
+					# Keep forecast failures independent of the existing balance | Az előrejelzés hibája ne érintse a meglévő egyenleget
+					if 52 in Devices:
+						try:
+							self.updateEnergyForecast(annual_balance, daily, cache["annual_start"])
+						except Exception as e:
+							Domoticz.Error(f"Energy forecast error | Energiamérleg-előrejelzési hiba: {e}")
 
 				else:
 
