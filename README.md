@@ -1,6 +1,6 @@
 # ADA P1 Meter for Domoticz
 
-[đź‡­đź‡ş Magyar nyelvĹ± dokumentĂˇciĂł](#ada-p1-meter-for-domoticz-magyarul)
+[🇭🇺 Magyar nyelvű dokumentáció](#ada-p1-meter-for-domoticz-magyarul)
 
 Python plugin for Domoticz to integrate the ADA P1 Meter smart
 energy meter, providing detailed electricity monitoring,
@@ -14,7 +14,7 @@ https://greenhess.com/p1-meter
 
 - Total imported and exported energy
 - Net active energy
-- Imported and exported energy by tariff (T1â€“T4)
+- Imported and exported energy by tariff (T1–T4)
 - Reactive energy and power measurements
 - Instantaneous imported and exported power
 - Per-phase voltage, current and power measurements
@@ -37,7 +37,7 @@ with photovoltaic systems and annual net metering.
 
 The energy balance is calculated as:
 
-**Energy balance = Exported energy â’ Imported energy**
+**Energy balance = Exported energy − Imported energy**
 
 - Positive value: energy surplus
 - Negative value: energy deficit
@@ -53,8 +53,8 @@ electricity settlement date to the current date.
 
 | Unit | Device | Description |
 |---|---|---|
-| 48 | Electricity settlement month | Annual settlement month (1â€“12) |
-| 49 | Electricity settlement day | Annual settlement day (1â€“31) |
+| 48 | Electricity settlement month | Annual settlement month (1–12) |
+| 49 | Electricity settlement day | Annual settlement day (1–31) |
 | 50 | Electricity monthly balance | Current monthly energy balance (kWh) |
 | 51 | Electricity annual balance | Current annual energy balance (kWh) |
 | 52 | Estimated annual electricity balance | Forecast closing balance at the next annual settlement date (kWh) |
@@ -193,7 +193,7 @@ You can install the plugin manually or by using the
 2. Restart Domoticz.
 3. Make sure "Accept new Hardware Devices" is enabled in
    Domoticz settings.
-4. Go to Setup â†’ Hardware.
+4. Go to Setup → Hardware.
 5. Add a new hardware device with type "ADA P1 Meter".
 6. Configure the required parameters:
    - ADA P1 Meter IP address and port
@@ -243,7 +243,7 @@ git pull
    ```
 
 2. Restart Domoticz or disable and re-enable the plugin
-   under Setup â†’ Hardware.
+   under Setup → Hardware.
 
 Browser cache cleanup may be required.
 
@@ -251,257 +251,257 @@ Browser cache cleanup may be required.
 
 # ADA P1 Meter for Domoticz (magyarul)
 
-Python plugin Domoticzhoz, amely az ADA P1 Meter okosmĂ©rĹ‘
-integrĂˇciĂłjĂˇt valĂłsĂ­tja meg, rĂ©szletes villamosenergia-mĂ©rĂ©ssel,
-vĂ©telezĂ©si Ă©s visszatĂˇplĂˇlĂˇsi adatokkal, tarifainformĂˇciĂłkkal,
-villamos hĂˇlĂłzati paramĂ©terekkel, valamint havi Ă©s Ă©ves
-villamosenergia-egyenleggel, valamint az Ă©ves elszĂˇmolĂˇsi
-fordulĂłnapra vĂˇrhatĂł egyenleg becslĂ©sĂ©vel.
+Python plugin Domoticzhoz, amely az ADA P1 Meter okosmérő
+integrációját valósítja meg, részletes villamosenergia-méréssel,
+vételezési és visszatáplálási adatokkal, tarifainformációkkal,
+villamos hálózati paraméterekkel, valamint havi és éves
+villamosenergia-egyenleggel, valamint az éves elszámolási
+fordulónapra várható egyenleg becslésével.
 
 https://greenhess.com/p1-meter
 
-## FĹ‘bb funkciĂłk
+## Főbb funkciók
 
-- Ă–sszes vĂ©telezett Ă©s visszatĂˇplĂˇlt energia
-- NettĂł hatĂˇsos energia
-- VĂ©telezett Ă©s visszatĂˇplĂˇlt energia tarifĂˇnkĂ©nt (T1â€“T4)
-- MeddĹ‘ energia Ă©s teljesĂ­tmĂ©ny mĂ©rĂ©se
-- Pillanatnyi vĂ©telezett Ă©s visszatĂˇplĂˇlt teljesĂ­tmĂ©ny
-- FĂˇzisonkĂ©nti feszĂĽltsĂ©g-, ĂˇramerĹ‘ssĂ©g- Ă©s teljesĂ­tmĂ©nyadatok
-- HĂˇlĂłzati frekvencia Ă©s teljesĂ­tmĂ©nytĂ©nyezĹ‘
-- MĂ©rĹ‘ sorozatszĂˇma Ă©s aktĂ­v tarifa
-- P1 okosmĂ©rĹ‘ tĂ¶rtĂ©neti fogyasztĂˇsi grafikonokkal
+- Összes vételezett és visszatáplált energia
+- Nettó hatásos energia
+- Vételezett és visszatáplált energia tarifánként (T1–T4)
+- Meddő energia és teljesítmény mérése
+- Pillanatnyi vételezett és visszatáplált teljesítmény
+- Fázisonkénti feszültség-, áramerősség- és teljesítményadatok
+- Hálózati frekvencia és teljesítménytényező
+- Mérő sorozatszáma és aktív tarifa
+- P1 okosmérő történeti fogyasztási grafikonokkal
 - Havi villamosenergia-egyenleg
-- Ă‰ves villamosenergia-egyenleg
-- BecsĂĽlt Ă©ves villamosenergia-egyenleg a kĂ¶vetkezĹ‘ elszĂˇmolĂˇsi fordulĂłnapra
-- BeĂˇllĂ­thatĂł Ă©ves elszĂˇmolĂˇsi fordulĂłnap
-- Automatikus egyenlegszĂˇmĂ­tĂˇs a meglĂ©vĹ‘ mĂ©rĂ©si elĹ‘zmĂ©nyekbĹ‘l
-- TĂ¶bbnyelvĹ± tĂˇmogatĂˇs, 17 nyelven
-- Helyi, felhĹ‘fĂĽggetlen mĹ±kĂ¶dĂ©s
+- Éves villamosenergia-egyenleg
+- Becsült éves villamosenergia-egyenleg a következő elszámolási fordulónapra
+- Beállítható éves elszámolási fordulónap
+- Automatikus egyenlegszámítás a meglévő mérési előzményekből
+- Többnyelvű támogatás, 17 nyelven
+- Helyi, felhőfüggetlen működés
 
-## Havi Ă©s Ă©ves villamosenergia-egyenleg
+## Havi és éves villamosenergia-egyenleg
 
-A plugin automatikusan kiszĂˇmĂ­tja az aktuĂˇlis havi Ă©s Ă©ves
-villamosenergia-egyenleget, amely kĂĽlĂ¶nĂ¶sen hasznos a
-napelemes rendszerrel Ă©s Ă©ves szaldĂłelszĂˇmolĂˇssal rendelkezĹ‘
-hĂˇztartĂˇsok szĂˇmĂˇra.
+A plugin automatikusan kiszámítja az aktuális havi és éves
+villamosenergia-egyenleget, amely különösen hasznos a
+napelemes rendszerrel és éves szaldóelszámolással rendelkező
+háztartások számára.
 
-Az energiamĂ©rleg szĂˇmĂ­tĂˇsa:
+Az energiamérleg számítása:
 
-**Egyenleg = VisszatĂˇplĂˇlt energia â’ VĂ©telezett energia**
+**Egyenleg = Visszatáplált energia − Vételezett energia**
 
-- PozitĂ­v Ă©rtĂ©k: energiatĂ¶bblet
-- NegatĂ­v Ă©rtĂ©k: energiahiĂˇny
-- Nulla: a vĂ©telezett Ă©s visszatĂˇplĂˇlt energia megegyezik
+- Pozitív érték: energiatöbblet
+- Negatív érték: energiahiány
+- Nulla: a vételezett és visszatáplált energia megegyezik
 
-A havi egyenleg szĂˇmĂ­tĂˇsa az aktuĂˇlis naptĂˇri hĂłnap
-elsĹ‘ napjĂˇtĂłl tĂ¶rtĂ©nik.
+A havi egyenleg számítása az aktuális naptári hónap
+első napjától történik.
 
-Az Ă©ves egyenleg szĂˇmĂ­tĂˇsa a beĂˇllĂ­tott Ă©ves elszĂˇmolĂˇsi
-fordulĂłnaptĂłl az aktuĂˇlis idĹ‘pontig tĂ¶rtĂ©nik.
+Az éves egyenleg számítása a beállított éves elszámolási
+fordulónaptól az aktuális időpontig történik.
 
-### EnergiamĂ©rleg-eszkĂ¶zĂ¶k
+### Energiamérleg-eszközök
 
-| Unit | EszkĂ¶z | LeĂ­rĂˇs |
+| Unit | Eszköz | Leírás |
 |---|---|---|
-| 48 | Villamosenergia-elszĂˇmolĂˇs hĂłnapja | Ă‰ves elszĂˇmolĂˇsi hĂłnap (1â€“12) |
-| 49 | Villamosenergia-elszĂˇmolĂˇs napja | Ă‰ves elszĂˇmolĂˇsi nap (1â€“31) |
-| 50 | Villamosenergia havi egyenleg | AktuĂˇlis havi egyenleg (kWh) |
-| 51 | Villamosenergia Ă©ves egyenleg | AktuĂˇlis Ă©ves egyenleg (kWh) |
-| 52 | BecsĂĽlt Ă©ves villamosenergia-egyenleg | A kĂ¶vetkezĹ‘ elszĂˇmolĂˇsi fordulĂłnapra becsĂĽlt zĂˇrĂłegyenleg (kWh) |
+| 48 | Villamosenergia-elszámolás hónapja | Éves elszámolási hónap (1–12) |
+| 49 | Villamosenergia-elszámolás napja | Éves elszámolási nap (1–31) |
+| 50 | Villamosenergia havi egyenleg | Aktuális havi egyenleg (kWh) |
+| 51 | Villamosenergia éves egyenleg | Aktuális éves egyenleg (kWh) |
+| 52 | Becsült éves villamosenergia-egyenleg | A következő elszámolási fordulónapra becsült záróegyenleg (kWh) |
 
-Az alapĂ©rtelmezett Ă©ves elszĂˇmolĂˇsi fordulĂłnap **jĂşlius 15.**
+Az alapértelmezett éves elszámolási fordulónap **július 15.**
 
-Az elszĂˇmolĂˇsi hĂłnap Ă©s nap kĂ¶zvetlenĂĽl a Domoticz
-felĂĽletĂ©n, a megfelelĹ‘ eszkĂ¶zĂ¶k segĂ­tsĂ©gĂ©vel mĂłdosĂ­thatĂł.
+Az elszámolási hónap és nap közvetlenül a Domoticz
+felületén, a megfelelő eszközök segítségével módosítható.
 
-Az elszĂˇmolĂˇsi fordulĂłnap mĂłdosĂ­tĂˇsakor a plugin
-automatikusan ĂşjraszĂˇmĂ­tja az energiamĂ©rleget.
+Az elszámolási fordulónap módosításakor a plugin
+automatikusan újraszámítja az energiamérleget.
 
-### MĂ©rĂ©si elĹ‘zmĂ©nyek Ă©s automatikus frissĂ­tĂ©s
+### Mérési előzmények és automatikus frissítés
 
-Az energiamĂ©rleg szĂˇmĂ­tĂˇsa a Domoticzban tĂˇrolt P1
-okosmĂ©rĹ‘ mĂ©rĂ©si elĹ‘zmĂ©nyeinek Ă©s az aktuĂˇlis
-mĂ©rĹ‘ĂˇllĂˇsoknak a felhasznĂˇlĂˇsĂˇval tĂ¶rtĂ©nik.
+Az energiamérleg számítása a Domoticzban tárolt P1
+okosmérő mérési előzményeinek és az aktuális
+mérőállásoknak a felhasználásával történik.
 
-A plugin gyorsĂ­tĂłtĂˇrazza a tĂ¶rtĂ©neti adatokat, Ă­gy
-minimalizĂˇlja az adatbĂˇzis Ă©s az API terhelĂ©sĂ©t.
+A plugin gyorsítótárazza a történeti adatokat, így
+minimalizálja az adatbázis és az API terhelését.
 
-A havi Ă©s Ă©ves egyenleg minden mĂ©rĹ‘leolvasĂˇsi
-ciklusban automatikusan frissĂĽl.
+A havi és éves egyenleg minden mérőleolvasási
+ciklusban automatikusan frissül.
 
-KorĂˇbbi pluginverziĂł frissĂ­tĂ©sekor a meglĂ©vĹ‘ eszkĂ¶zĂ¶k
-Ă©s mĂ©rĂ©si elĹ‘zmĂ©nyek megmaradnak.
+Korábbi pluginverzió frissítésekor a meglévő eszközök
+és mérési előzmények megmaradnak.
 
-A szĂˇmĂ­tott egyenleg pontossĂˇga a rendelkezĂ©sre ĂˇllĂł
-mĂ©rĂ©si elĹ‘zmĂ©nyek teljessĂ©gĂ©tĹ‘l Ă©s helyessĂ©gĂ©tĹ‘l fĂĽgg.
+A számított egyenleg pontossága a rendelkezésre álló
+mérési előzmények teljességétől és helyességétől függ.
 
-### BecsĂĽlt Ă©ves villamosenergia-egyenleg (az 1.3.0-s verziĂłtĂłl)
+### Becsült éves villamosenergia-egyenleg (az 1.3.0-s verziótól)
 
-Az aktuĂˇlis Ă©ves egyenleg mellett a plugin azt is megbecsĂĽli,
-hogy a kĂ¶vetkezĹ‘ Ă©ves elszĂˇmolĂˇsi fordulĂłnapon vĂˇrhatĂłan mekkora
-villamosenergia-tĂ¶bblettel vagy energiahiĂˇnnyal rendelkezĂĽnk.
+Az aktuális éves egyenleg mellett a plugin azt is megbecsüli,
+hogy a következő éves elszámolási fordulónapon várhatóan mekkora
+villamosenergia-többlettel vagy energiahiánnyal rendelkezünk.
 
-**BecsĂĽlt Ă©ves zĂˇrĂłegyenleg = AktuĂˇlis Ă©ves egyenleg + A hĂˇtralĂ©vĹ‘ elszĂˇmolĂˇsi idĹ‘szak becsĂĽlt egyenlege**
+**Becsült éves záróegyenleg = Aktuális éves egyenleg + A hátralévő elszámolási időszak becsült egyenlege**
 
-A napelemes termelĂ©s Ă©s az energiafogyasztĂˇs szezonĂˇlis vĂˇltozĂˇsainak
-figyelembevĂ©telĂ©hez a becslĂ©s az elĹ‘zĹ‘ legfeljebb hĂˇrom Ă©v azonos
-naptĂˇri napjainak tĂ©nyleges vĂ©telezĂ©si Ă©s visszatĂˇplĂˇlĂˇsi adatait
-hasznĂˇlja fel.
+A napelemes termelés és az energiafogyasztás szezonális változásainak
+figyelembevételéhez a becslés az előző legfeljebb három év azonos
+naptári napjainak tényleges vételezési és visszatáplálási adatait
+használja fel.
 
-A sĂşlyozĂˇs naponkĂ©nt, dinamikusan tĂ¶rtĂ©nik, mindig a legfrissebb
-elĂ©rhetĹ‘ tĂ¶rtĂ©neti adat kapja a legnagyobb sĂşlyt.
+A súlyozás naponként, dinamikusan történik, mindig a legfrissebb
+elérhető történeti adat kapja a legnagyobb súlyt.
 
-| Egy adott naphoz elĂ©rhetĹ‘ tĂ¶rtĂ©neti Ă©vek | SĂşlyozĂˇs |
+| Egy adott naphoz elérhető történeti évek | Súlyozás |
 |---|---|
 | 3 | 50%, 30%, 20% |
 | 2 | 70%, 30% |
 | 1 | 100% |
-| 0 | Az aktuĂˇlis elszĂˇmolĂˇsi idĹ‘szak rendelkezĂ©sre ĂˇllĂł mĂ©rĂ©seinek napi Ăˇtlagos egyenlege |
+| 0 | Az aktuális elszámolási időszak rendelkezésre álló méréseinek napi átlagos egyenlege |
 
-A hiĂˇnyzĂł mĂ©rĂ©si napok miatt a plugin nem hagyja figyelmen kĂ­vĂĽl
-az adott Ă©v tĂ¶bbi hasznĂˇlhatĂł adatĂˇt. Ha egy adott naphoz nem
-Ăˇll rendelkezĂ©sre tĂ¶rtĂ©neti adat, a tĂ©nylegesen rendelkezĂ©sre ĂˇllĂł
-aktuĂˇlis mĂ©rĂ©si idĹ‘szak ĂˇtlagĂˇval szĂˇmol, a tĂˇrgynap eltelt rĂ©szĂ©t
-is figyelembe vĂ©ve.
+A hiányzó mérési napok miatt a plugin nem hagyja figyelmen kívül
+az adott év többi használható adatát. Ha egy adott naphoz nem
+áll rendelkezésre történeti adat, a ténylegesen rendelkezésre álló
+aktuális mérési időszak átlagával számol, a tárgynap eltelt részét
+is figyelembe véve.
 
-ĂŤgy Ăşj telepĂ­tĂ©seknĂ©l is kĂ©szĂĽlhet becslĂ©s, kĂ¶telezĹ‘ minimĂˇlis
-adatgyĹ±jtĂ©si idĹ‘szak nĂ©lkĂĽl, amint az aktuĂˇlis Ă©ves egyenleg
-sikeresen kiszĂˇmĂ­thatĂł. KevĂ©s mĂ©rĂ©si adat esetĂ©n a kezdeti becslĂ©s
-jelentĹ‘sen ingadozhat.
+Így új telepítéseknél is készülhet becslés, kötelező minimális
+adatgyűjtési időszak nélkül, amint az aktuális éves egyenleg
+sikeresen kiszámítható. Kevés mérési adat esetén a kezdeti becslés
+jelentősen ingadozhat.
 
-A szĂˇmĂ­tĂˇs kezeli az Ă©vvĂˇltĂˇst Ă©s a szĂ¶kĹ‘Ă©veket. FebruĂˇr 29.
-esetĂ©n a nem szĂ¶kĹ‘Ă©vek februĂˇr 28-i Ă©s mĂˇrcius 1-jei adataibĂłl
-interpolĂˇl, ha mindkĂ©t adat rendelkezĂ©sre Ăˇll. A tĂˇrgynapnak csak
-a hĂˇtralĂ©vĹ‘ rĂ©szĂ©re kĂ©szĂ­t idĹ‘arĂˇnyos becslĂ©st, Ă­gy az aznap mĂˇr
-mĂ©rt energiamĂ©rleg nem kerĂĽl kĂ©tszer elszĂˇmolĂˇsra.
+A számítás kezeli az évváltást és a szökőéveket. Február 29.
+esetén a nem szökőévek február 28-i és március 1-jei adataiból
+interpolál, ha mindkét adat rendelkezésre áll. A tárgynapnak csak
+a hátralévő részére készít időarányos becslést, így az aznap már
+mért energiamérleg nem kerül kétszer elszámolásra.
 
-A tĂ¶rtĂ©neti elĹ‘rejelzĂ©si adatok naponta kerĂĽlnek gyorsĂ­tĂłtĂˇrazĂˇsra,
-Ă©s az elszĂˇmolĂˇsi fordulĂłnap mĂłdosĂ­tĂˇsakor ĂşjraszĂˇmĂ­tĂˇs tĂ¶rtĂ©nik.
-A becsĂĽlt zĂˇrĂłegyenleg minden sikeres energiamĂ©rleg-szĂˇmĂ­tĂˇsi
-ciklusban frissĂĽl.
+A történeti előrejelzési adatok naponta kerülnek gyorsítótárazásra,
+és az elszámolási fordulónap módosításakor újraszámítás történik.
+A becsült záróegyenleg minden sikeres energiamérleg-számítási
+ciklusban frissül.
 
-Az Ăşj, 52-es Unit azonosĂ­tĂłjĂş eszkĂ¶z automatikusan lĂ©trejĂ¶n,
-0 kWh kezdĹ‘Ă©rtĂ©kkel, Ă©s bekerĂĽl a kedvencek kĂ¶zĂ©. A meglĂ©vĹ‘
-eszkĂ¶zĂ¶k, IDX-azonosĂ­tĂłk, elszĂˇmolĂˇsi beĂˇllĂ­tĂˇsok Ă©s mĂ©rĂ©si
-elĹ‘zmĂ©nyek megmaradnak.
+Az új, 52-es Unit azonosítójú eszköz automatikusan létrejön,
+0 kWh kezdőértékkel, és bekerül a kedvencek közé. A meglévő
+eszközök, IDX-azonosítók, elszámolási beállítások és mérési
+előzmények megmaradnak.
 
-A szĂˇmĂ­tĂˇs helyben tĂ¶rtĂ©nik, kĂĽlsĹ‘ API vagy felhĹ‘szolgĂˇltatĂˇs
-nĂ©lkĂĽl. Az elĹ‘rejelzĂ©s tĂˇjĂ©koztatĂł jellegĹ± becslĂ©s, nem garantĂˇlt
-zĂˇrĂłegyenleg vagy pĂ©nzĂĽgyi elszĂˇmolĂˇs. PontossĂˇga a mĂ©rĂ©si
-elĹ‘zmĂ©nyek teljessĂ©gĂ©tĹ‘l, az idĹ‘jĂˇrĂˇstĂłl, valamint a fogyasztĂˇs
-Ă©s a termelĂ©s vĂˇltozĂˇsaitĂłl fĂĽgg.
+A számítás helyben történik, külső API vagy felhőszolgáltatás
+nélkül. Az előrejelzés tájékoztató jellegű becslés, nem garantált
+záróegyenleg vagy pénzügyi elszámolás. Pontossága a mérési
+előzmények teljességétől, az időjárástól, valamint a fogyasztás
+és a termelés változásaitól függ.
 
-### Okosotthon- Ă©s energiagazdĂˇlkodĂˇsi integrĂˇciĂł
+### Okosotthon- és energiagazdálkodási integráció
 
-A havi Ă©s Ă©ves energiamĂ©rleg-eszkĂ¶zĂ¶k felhasznĂˇlhatĂłk
-Domoticz automatizĂˇlĂˇsokban, szkriptekben Ă©s intelligens
-energiagazdĂˇlkodĂˇsi rendszerekben.
+A havi és éves energiamérleg-eszközök felhasználhatók
+Domoticz automatizálásokban, szkriptekben és intelligens
+energiagazdálkodási rendszerekben.
 
-LehetsĂ©ges felhasznĂˇlĂˇsi terĂĽletek:
+Lehetséges felhasználási területek:
 
-- Felhalmozott napelemes energiatĂ¶bblet nyomon kĂ¶vetĂ©se
-- Villamosenergia-fogyasztĂˇs optimalizĂˇlĂˇsa
-- Elektromos autĂł tĂ¶ltĂ©sĂ©nek szabĂˇlyozĂˇsa
-- Elektromos hasznĂˇlatimelegvĂ­z-termelĂ©s vezĂ©rlĂ©se
-- Hibrid fĹ±tĂ©si rendszerek optimalizĂˇlĂˇsa
-- Automatikus vĂˇltĂˇs a hĹ‘szivattyĂş Ă©s a gĂˇzkazĂˇn kĂ¶zĂ¶tt
-  a rendelkezĂ©sre ĂˇllĂł Ă©ves energiatĂ¶bblet alapjĂˇn
+- Felhalmozott napelemes energiatöbblet nyomon követése
+- Villamosenergia-fogyasztás optimalizálása
+- Elektromos autó töltésének szabályozása
+- Elektromos használatimelegvíz-termelés vezérlése
+- Hibrid fűtési rendszerek optimalizálása
+- Automatikus váltás a hőszivattyú és a gázkazán között
+  a rendelkezésre álló éves energiatöbblet alapján
 
-Az Ă©ves energiamĂ©rleg kĂ¶zvetlenĂĽl felhasznĂˇlhatĂł a
-SzĂ©lessĂˇv DSVT intelligens hĹ±tĂ©s- Ă©s fĹ±tĂ©svezĂ©rlĹ‘ben is:
+Az éves energiamérleg közvetlenül felhasználható a
+Szélessáv DSVT intelligens hűtés- és fűtésvezérlőben is:
 
 https://github.com/szelessavalapitvany/Domoticz-DSVT
 
-A becsĂĽlt Ă©ves zĂˇrĂłegyenleg tovĂˇbbi informĂˇciĂłt biztosĂ­t az
-elĹ‘retekintĹ‘ energiagazdĂˇlkodĂˇshoz, pĂ©ldĂˇul a hĹ‘szivattyĂş kĂ©sĹ‘bbi
-ĂĽzemeltetĂ©sĂ©nek tervezĂ©sĂ©hez. KĂ¶zvetlen automatikus vezĂ©rlĂ©s elĹ‘tt
-cĂ©lszerĹ± ellenĹ‘rizni a becslĂ©s megbĂ­zhatĂłsĂˇgĂˇt.
+A becsült éves záróegyenleg további információt biztosít az
+előretekintő energiagazdálkodáshoz, például a hőszivattyú későbbi
+üzemeltetésének tervezéséhez. Közvetlen automatikus vezérlés előtt
+célszerű ellenőrizni a becslés megbízhatóságát.
 
-TovĂˇbbi informĂˇciĂł:
+További információ:
 
 https://www.szelessavmuhely.hu/hu/p1_energia_monitor
 
-## ElĹ‘feltĂ©telek
+## Előfeltételek
 
-- Domoticz 2022.1 vagy Ăşjabb
-- EngedĂ©lyezett Python plugin tĂˇmogatĂˇs
-- Helyi hĂˇlĂłzathoz csatlakoztatott ADA P1 Meter
-- HozzĂˇfĂ©rĂ©s a Domoticz JSON API-hoz az energiamĂ©rleg
-  kiszĂˇmĂ­tĂˇsĂˇhoz
+- Domoticz 2022.1 vagy újabb
+- Engedélyezett Python plugin támogatás
+- Helyi hálózathoz csatlakoztatott ADA P1 Meter
+- Hozzáférés a Domoticz JSON API-hoz az energiamérleg
+  kiszámításához
 
 https://www.domoticz.com/wiki/Using_Python_plugins
 
-## TelepĂ­tĂ©s
+## Telepítés
 
-A plugin telepĂ­thetĹ‘ manuĂˇlisan vagy a
+A plugin telepíthető manuálisan vagy a
 [Domoticz Plugins Manager](https://github.com/stas-demydiuk/domoticz-plugins-manager)
-segĂ­tsĂ©gĂ©vel.
+segítségével.
 
-### ManuĂˇlis telepĂ­tĂ©s
+### Manuális telepítés
 
-1. MĂˇsold vagy klĂłnozd a plugint a Domoticz plugin kĂ¶nyvtĂˇrĂˇba:
+1. Másold vagy klónozd a plugint a Domoticz plugin könyvtárába:
 
    ```sh
    cd domoticz/plugins
    git clone https://github.com/szelessavalapitvany/ADA_P1_meter_for_Domoticz
    ```
 
-2. IndĂ­tsd Ăşjra a Domoticzot.
-3. EllenĹ‘rizd, hogy az â€žAccept new Hardware Devicesâ€ť
-   engedĂ©lyezve van.
-4. LĂ©pj a Setup â†’ Hardware menĂĽbe.
-5. Add hozzĂˇ az Ăşj hardvert â€žADA P1 Meterâ€ť tĂ­pussal.
-6. ĂllĂ­tsd be a szĂĽksĂ©ges paramĂ©tereket:
-   - ADA P1 Meter IP-cĂ­me Ă©s portja
-   - Domoticz API kapcsolĂłdĂˇsi beĂˇllĂ­tĂˇsai
-   - AdatfrissĂ­tĂ©si idĹ‘kĂ¶z
-   - Debug ĂĽzemmĂłd, amennyiben szĂĽksĂ©ges
+2. Indítsd újra a Domoticzot.
+3. Ellenőrizd, hogy az „Accept new Hardware Devices”
+   engedélyezve van.
+4. Lépj a Setup → Hardware menübe.
+5. Add hozzá az új hardvert „ADA P1 Meter” típussal.
+6. Állítsd be a szükséges paramétereket:
+   - ADA P1 Meter IP-címe és portja
+   - Domoticz API kapcsolódási beállításai
+   - Adatfrissítési időköz
+   - Debug üzemmód, amennyiben szükséges
 
-### Plugin frissĂ­tĂ©se
+### Plugin frissítése
 
-1. LĂ©pj be a plugin kĂ¶nyvtĂˇrĂˇba Ă©s frissĂ­tsd:
+1. Lépj be a plugin könyvtárába és frissítsd:
 
    ```sh
    cd domoticz/plugins/ADA_P1_meter_for_Domoticz
    git pull
    ```
 
-2. IndĂ­tsd Ăşjra a Domoticzot.
+2. Indítsd újra a Domoticzot.
 
-3. EllenĹ‘rizd, hogy az â€žAccept new Hardware Devicesâ€ť
-   engedĂ©lyezve van, hogy az Ăşj energiamĂ©rleg-eszkĂ¶zĂ¶k
-   lĂ©trejĂ¶hessenek.
+3. Ellenőrizd, hogy az „Accept new Hardware Devices”
+   engedélyezve van, hogy az új energiamérleg-eszközök
+   létrejöhessenek.
 
-4. ĂllĂ­tsd be az Ă©ves villamosenergia-elszĂˇmolĂˇs
-   hĂłnapjĂˇt Ă©s napjĂˇt.
-   Az alapĂ©rtelmezett elszĂˇmolĂˇsi fordulĂłnap jĂşlius 15.
+4. Állítsd be az éves villamosenergia-elszámolás
+   hónapját és napját.
+   Az alapértelmezett elszámolási fordulónap július 15.
 
-A meglĂ©vĹ‘ eszkĂ¶zĂ¶k Ă©s mĂ©rĂ©si elĹ‘zmĂ©nyek megmaradnak.
+A meglévő eszközök és mérési előzmények megmaradnak.
 
-A plugin frissĂ­tĂ©se nem Ă­rja felĂĽl a korĂˇbban beĂˇllĂ­tott
-elszĂˇmolĂˇsi fordulĂłnapot.
+A plugin frissítése nem írja felül a korábban beállított
+elszámolási fordulónapot.
 
-**MegjegyzĂ©s:**
+**Megjegyzés:**
 
-Ha mĂłdosĂ­tottad a plugin fĂˇjljait, Ă©s a `git pull`
-nem fut le, a helyi vĂˇltoztatĂˇsok eltĂˇrolhatĂłk:
+Ha módosítottad a plugin fájljait, és a `git pull`
+nem fut le, a helyi változtatások eltárolhatók:
 
 ```sh
 git stash
 git pull
 ```
 
-### Plugin visszalĂ©ptetĂ©se (downgrade)
+### Plugin visszaléptetése (downgrade)
 
-1. RĂ©gebbi verziĂł visszaĂˇllĂ­tĂˇsa:
+1. Régebbi verzió visszaállítása:
 
    ```sh
    cd domoticz/plugins/ADA_P1_meter_for_Domoticz
    git reset --hard <commit_hash>
    ```
 
-2. IndĂ­tsd Ăşjra a Domoticzot, vagy tiltsd le, majd
-   engedĂ©lyezd Ăşjra a plugint a Setup â†’ Hardware menĂĽben.
+2. Indítsd újra a Domoticzot, vagy tiltsd le, majd
+   engedélyezd újra a plugint a Setup → Hardware menüben.
 
-A bĂ¶ngĂ©szĹ‘ gyorsĂ­tĂłtĂˇrĂˇnak tĂ¶rlĂ©se szĂĽksĂ©ges lehet.
+A böngésző gyorsítótárának törlése szükséges lehet.
